@@ -17,9 +17,9 @@ public class SwiftScheduling {
             case "NOW" -> meetingStart.plusHours(2);
             case "ASAP" -> asap(meetingStart);
             case "EOW" -> endOfWeek(meetingStart);
-            case String d when d.endsWith("M") ->
+            case String d when d.matches("(1[0-2]|[1-9])M") ->
                     nthMonth(meetingStart, Integer.parseInt(d.substring(0, d.length() - 1)));
-            case String d when d.startsWith("Q") ->
+            case String d when d.matches("Q[1-4]") ->
                     nthQuarter(meetingStart, Integer.parseInt(d.substring(1)));
             default -> throw new IllegalArgumentException("Unknown description: " + description);
         };
